@@ -32,8 +32,10 @@ starts only on a zone: a missing or unknown word is refused, never guessed.
 | `never-index`, `personal` | `secret` | none: no job carries it |
 
 `personal` means different things on the two sides, so the caller says whose word it is.
-The tests hold every zone of `ckgz` and every sensitivity of `cot`'s journal at a pinned
-commit; moving a pin past a new one fails the build until it has a row here.
+The tests hold the zones `ckgz` names itself and every sensitivity of `cot`'s journal at
+a pinned commit; moving a pin past a new one of these fails the build until it has a row
+here. A word that only a `ckg` policy file defines does not fail the build: it is refused
+as unknown.
 
 ## Commands
 
