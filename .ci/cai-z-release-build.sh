@@ -59,6 +59,7 @@ normalized=$(printf '%s\n' "$entries" | sed 's|^\./||')
 for required in \
   Cargo.toml \
   src/lib.rs \
+  src/map.rs \
   src/zone.rs \
   zones/public.toml \
   zones/private.toml \

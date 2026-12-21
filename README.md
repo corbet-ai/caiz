@@ -19,6 +19,22 @@ The live zone declarations on accounts are settings: they stay in the server
 repository's `configs/`. This repository holds only code, the zone type, and the
 shipped example declarations under `zones/`.
 
+## The zones of ckg and cot
+
+One mapping, `zone_of_ckg` and `zone_of_cot` (`caiz map --from ckg|cot <word>`). A job
+starts only on a zone: a missing or unknown word is refused, never guessed.
+
+| `ckg` | `cot` | zone |
+| --- | --- | --- |
+| `public` (public repository content) | `public` | `public` |
+| `agents-trusted` | `internal` | `private` |
+| `private-owner`, `restricted` | `personal` | `confidential` |
+| `never-index`, `personal` | `secret` | none: no job carries it |
+
+`personal` means different things on the two sides, so the caller says whose word it is.
+The tests hold every zone of `ckgz` and every sensitivity of `cot`'s journal at a pinned
+commit; moving a pin past a new one fails the build until it has a row here.
+
 ## Commands
 
 The `caiz` binary loads a directory of zone declarations (`--zones DIR`, default `zones`) and
@@ -27,6 +43,7 @@ quotas, or writes state.
 
 | command | flags | output | exit |
 | --- | --- | --- | --- |
+| `caiz map <word>` | `--from ckg\|cot` | the zone on stdout, or the refusal on stderr | `0` with a zone, `1` where no job may start |
 | `caiz check` | `--json` | one `zone <id>: ...` line per error on stderr; `--json` prints `{"zones": <count>, "errors": [...]}` on stdout | `0` when every declaration is valid, `1` otherwise |
 | `caiz list` | `--json` | `id  label  why` rows sorted by zone (`public`, `private`, `confidential`) after a header; `--json` prints an array of `{id, label, why}` | `0` |
 

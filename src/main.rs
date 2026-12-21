@@ -4,10 +4,10 @@ use std::process::ExitCode;
 use std::str::FromStr;
 
 use anyhow::Result;
-use clap::{Parser, Subcommand};
+use clap::{Parser, Subcommand, ValueEnum};
 use serde_json::json;
 
-use caiz::{Zone, ZoneDecl, load_zones, validate_zones};
+use caiz::{Zone, ZoneDecl, load_zones, validate_zones, zone_of_ckg, zone_of_cot};
 
 /// Read-only zone declaration checks: never matches orders, reserves slots,
 /// observes quotas, or writes state.
@@ -35,6 +35,19 @@ enum Cmd {
         #[arg(long)]
         json: bool,
     },
+    /// Print the zone for a zone word of `ckg` or `cot`; exit 1 where no job may start.
+    Map {
+        /// Whose word it is.
+        #[arg(long, value_enum)]
+        from: Source,
+        word: String,
+    },
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+enum Source {
+    Ckg,
+    Cot,
 }
 
 fn main() -> ExitCode {
@@ -51,6 +64,14 @@ fn main() -> ExitCode {
 fn run(cli: Cli) -> Result<ExitCode> {
     match cli.command {
         Cmd::Check { json } => check(&cli.zones, json),
+        Cmd::Map { from, word } => {
+            let zone = match from {
+                Source::Ckg => zone_of_ckg(&word)?,
+                Source::Cot => zone_of_cot(&word)?,
+            };
+            println!("{zone}");
+            Ok(ExitCode::SUCCESS)
+        }
         Cmd::List { json } => {
             let zones = load_zones(&cli.zones)?;
             let ordered = sorted(&zones);

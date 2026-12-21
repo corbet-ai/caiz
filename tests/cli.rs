@@ -240,3 +240,31 @@ fn load_zones_keys_by_file_stem_and_errors_with_path() {
     let msg = format!("{err:#}");
     assert!(msg.contains("broken.toml"), "{msg}");
 }
+
+#[test]
+fn map_prints_the_zone_or_fails_with_no_output() {
+    let zones = three_zones();
+    let out = run(zones.path(), &["map", "--from", "cot", "personal"]);
+    assert!(out.status.success());
+    assert_eq!(stdout(&out), "confidential\n");
+    let out = run(zones.path(), &["map", "--from", "ckg", "agents-trusted"]);
+    assert_eq!(stdout(&out), "private\n");
+
+    for (from, word) in [
+        ("ckg", "personal"),
+        ("cot", "secret"),
+        ("ckg", "open"),
+        ("cot", ""),
+    ] {
+        let out = run(zones.path(), &["map", "--from", from, word]);
+        assert_eq!(out.status.code(), Some(1), "{from} {word:?}");
+        assert_eq!(stdout(&out), "", "{from} {word:?}");
+        assert!(stderr(&out).contains("zone"), "{from} {word:?}");
+    }
+
+    // The source is never assumed.
+    assert_eq!(
+        run(zones.path(), &["map", "personal"]).status.code(),
+        Some(2)
+    );
+}
