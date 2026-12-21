@@ -19,12 +19,27 @@ The live zone declarations on accounts are settings: they stay in the server
 repository's `configs/`. This repository holds only code, the zone type, and the
 shipped example declarations under `zones/`.
 
+## Commands
+
+The `caiz` binary loads a directory of zone declarations (`--zones DIR`, default `zones`) and
+prints or validates them. It is read-only: it never matches orders, reserves slots, observes
+quotas, or writes state.
+
+| command | flags | output | exit |
+| --- | --- | --- | --- |
+| `caiz check` | `--json` | one `zone <id>: ...` line per error on stderr; `--json` prints `{"zones": <count>, "errors": [...]}` on stdout | `0` when every declaration is valid, `1` otherwise |
+| `caiz list` | `--json` | `id  label  why` rows sorted by zone (`public`, `private`, `confidential`) after a header; `--json` prints an array of `{id, label, why}` | `0` |
+
+Unknown flags are rejected by `clap` with exit `2`.
+
 ## Build and checks
 
 ```sh
 cargo fmt --all -- --check
 cargo clippy --all-targets --locked -- -D warnings
 cargo test --locked
+caiz check --zones zones   # after cargo build
+caiz list
 ```
 
 ## CI and release

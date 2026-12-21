@@ -7,4 +7,6 @@
 
 pub mod zone;
 
-pub use zone::{ALL, Zone, ZoneParseError, allows, parse_zones};
+pub use zone::{
+    ALL, Zone, ZoneDecl, ZoneParseError, allows, load_zones, parse_zones, validate_zones,
+};
