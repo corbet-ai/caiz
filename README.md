@@ -67,3 +67,8 @@ The `.ci/ccid.toml` `verify` job runs `fmt`, `clippy`, and `test`. Library
 releases declare `.ci/release.toml` and build
 `caiz-<version>.crate` with `cargo package`; the release worker cuts the tag after
 `main` is pushed.
+
+## Licence
+
+LGPL-3.0-only WITH LGPL-3.0-linking-exception. See `LICENSE` and
+`LICENSES/`.
