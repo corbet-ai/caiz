@@ -31,3 +31,5 @@ runs_on = "linux"
 checks = ["fmt", "clippy", "test"]
 workflow = "ci"
 command = ["ccid:run-declared-checks"]
+
+[publish]

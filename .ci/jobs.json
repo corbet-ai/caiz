@@ -2,7 +2,7 @@
   "schema": 1,
   "generator": "ccid render v1",
   "tool_revision": "",
-  "manifest_sha256": "8da62872ab4fdb8b54bf56308c3d0f6c2f5151eacf851edc2b726f7d5dd913b4",
+  "manifest_sha256": "8334241bb288d3709b8af05846c57921bd31ecc5f13acd7dcdc0e7e2d4ea35a6",
   "jobs": {
     "verify": {
       "job": "verify",
@@ -10,7 +10,8 @@
       "checks": [
         "fmt",
         "clippy",
-        "test"
+        "test",
+        "portable-paths"
       ],
       "workflow": "ci",
       "command": [
