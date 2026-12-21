@@ -1,4 +1,4 @@
-use cai_z::{ALL, Zone, allows, parse_zones};
+use caiz::{ALL, Zone, allows, parse_zones};
 
 /// The 10 shipped account `zones` values, copied as literals (never read from
 /// another repository at test time). This pins that the zone type parses the

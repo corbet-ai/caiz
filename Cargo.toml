@@ -1,9 +1,9 @@
 [package]
-name = "cai-z"
+name = "caiz"
 version = "0.1.0"
 edition = "2024"
 description = "Zones: the data-confidentiality compartments of corbet-ai (public, private, confidential)"
-publish = false
+publish = true
 
 [dependencies]
 anyhow = "1.0.105"

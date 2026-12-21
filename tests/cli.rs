@@ -1,7 +1,7 @@
 use std::path::Path;
 use std::process::{Command, Output};
 
-use cai_z::load_zones;
+use caiz::load_zones;
 
 const PUBLIC: &str =
     "id = \"public\"\nlabel = \"Public\"\nwhy = \"Prompts may leave the machine.\"\n";

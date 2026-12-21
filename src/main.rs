@@ -7,7 +7,7 @@ use anyhow::Result;
 use clap::{Parser, Subcommand};
 use serde_json::json;
 
-use cai_z::{Zone, ZoneDecl, load_zones, validate_zones};
+use caiz::{Zone, ZoneDecl, load_zones, validate_zones};
 
 /// Read-only zone declaration checks: never matches orders, reserves slots,
 /// observes quotas, or writes state.
