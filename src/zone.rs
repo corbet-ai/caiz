@@ -7,8 +7,10 @@ use anyhow::{Context, Result, bail};
 use serde::{Deserialize, Serialize};
 
 /// Data confidentiality zone.
+///
+/// Deserializes from the zone's name only; `{ public = {} }` is not a zone.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
+#[serde(rename_all = "kebab-case", try_from = "String")]
 pub enum Zone {
     Public,
     Private,
@@ -57,6 +59,14 @@ impl FromStr for Zone {
                 input: s.to_string(),
             }),
         }
+    }
+}
+
+impl TryFrom<String> for Zone {
+    type Error = ZoneParseError;
+
+    fn try_from(s: String) -> std::result::Result<Self, Self::Error> {
+        s.parse()
     }
 }
 
@@ -220,6 +230,16 @@ mod tests {
             let res: std::result::Result<Wrapper, _> = toml::from_str(&doc);
             assert!(res.is_err(), "expected rejection for {bad:?}");
         }
+    }
+
+    #[test]
+    fn serde_rejects_the_table_form() {
+        for doc in ["zone = {public={}}", "[zone.private]"] {
+            let res: std::result::Result<Wrapper, _> = toml::from_str(doc);
+            assert!(res.is_err(), "expected rejection for {doc:?}");
+        }
+        let res: std::result::Result<Zone, _> = serde_json::from_str(r#"{"public":null}"#);
+        assert!(res.is_err());
     }
 
     #[test]
