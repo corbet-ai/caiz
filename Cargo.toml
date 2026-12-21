@@ -3,6 +3,7 @@ name = "caiz"
 version = "0.1.0"
 edition = "2024"
 license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
+repository = "https://git.corbet.ch/corbet-ai/caiz.git"
 description = "Zones: the data-confidentiality compartments of corbet-ai (public, private, confidential)"
 publish = true
 
