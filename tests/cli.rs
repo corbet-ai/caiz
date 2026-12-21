@@ -11,7 +11,7 @@ const CONFIDENTIAL: &str =
     "id = \"confidential\"\nlabel = \"Confidential\"\nwhy = \"Nothing leaves the machine.\"\n";
 
 fn run(zones: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_cai-z"))
+    Command::new(env!("CARGO_BIN_EXE_caiz"))
         .arg("--zones")
         .arg(zones)
         .args(args)
