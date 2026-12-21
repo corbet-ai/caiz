@@ -1,0 +1,16 @@
+[package]
+name = "cai-z"
+version = "0.1.0"
+edition = "2024"
+description = "Zones: the data-confidentiality compartments of corbet-ai (public, private, confidential)"
+publish = false
+
+[dependencies]
+anyhow = "1.0.105"
+serde = { version = "1.0.230", features = ["derive"] }
+toml = "1.2.3"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[workspace]
