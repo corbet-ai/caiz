@@ -64,6 +64,6 @@ caiz list
 ## CI and release
 
 The `.ci/ccid.toml` `verify` job runs `fmt`, `clippy`, and `test`. Library
-releases declare `.ci/release.toml` and build a deterministic
-`caiz-v<version>.tar.gz` source archive; the release worker cuts the tag after
+releases declare `.ci/release.toml` and build
+`caiz-<version>.crate` with `cargo package`; the release worker cuts the tag after
 `main` is pushed.

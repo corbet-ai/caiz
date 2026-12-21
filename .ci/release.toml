@@ -7,4 +7,4 @@ product = true
 version = "Cargo.toml"
 build = ["ccid", "check", "--repo", ".", "--check", "cai-z-release-build"]
 channels = ["crates"]
-packages = [{ name = "caiz", registry = "crates", file = "caiz-v{version}.tar.gz" }]
+packages = [{ name = "caiz", registry = "crates", file = "caiz-{version}.crate" }]
