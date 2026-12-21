@@ -26,3 +26,10 @@ cargo fmt --all -- --check
 cargo clippy --all-targets --locked -- -D warnings
 cargo test --locked
 ```
+
+## CI and release
+
+The `.ci/ccid.toml` `verify` job runs `fmt`, `clippy`, and `test`. Library
+releases declare `.ci/release.toml` and build a deterministic
+`caiz-v<version>.tar.gz` source archive; the release worker cuts the tag after
+`main` is pushed.

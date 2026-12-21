@@ -1,0 +1,33 @@
+schema = 1
+project = "caiz"
+
+[render]
+render_schema = 2
+
+# Formatting, Clippy with warnings denied, and the full test suite, on linux only.
+[checks.fmt]
+kind = "cargo"
+workspace = true
+actions = ["fmt"]
+
+[checks.clippy]
+kind = "cargo"
+workspace = true
+actions = ["clippy"]
+
+[checks.test]
+kind = "cargo"
+workspace = true
+actions = ["test"]
+
+[checks.cai-z-release-build]
+kind = "commands"
+commands = [["bash", ".ci/cai-z-release-build.sh"]]
+cache = false
+
+[jobs.verify]
+scheduler = "forgejo"
+runs_on = "linux"
+checks = ["fmt", "clippy", "test"]
+workflow = "ci"
+command = ["ccid:run-declared-checks"]
