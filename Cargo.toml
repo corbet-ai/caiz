@@ -20,8 +20,8 @@ path = "src/main.rs"
 
 [dev-dependencies]
 # Test-only and without `version`: neither is published, the tests hold their zone words.
-ckgz = { git = "https://git.corbet.ch/corbet-knowledge/ckgz.git", rev = "f62763ecd900300421566fb6423e73bfa9a74480" }
-journal = { git = "https://git.corbet.ch/corbet-telemetry/cotj.git", rev = "c0134acbbbb06e1876d7e641db9b54f4c694dc4e" }
+ckgz = { git = "https://git.corbet.ch/corbet-knowledge/ckgz.git", rev = "184f6b6e9ca4d5288bf0b2169d71b0633614fa4b" }
+journal = { git = "https://git.corbet.ch/corbet-telemetry/cotj.git", rev = "5a951fbaf20960ceaa10ff954d7267d4cf634c30" }
 tempfile = "3.27.0"
 
 [workspace]

@@ -102,7 +102,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 [[package]]
 name = "ckgz"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-knowledge/ckgz.git?rev=f62763ecd900300421566fb6423e73bfa9a74480#f62763ecd900300421566fb6423e73bfa9a74480"
+source = "git+https://git.corbet.ch/corbet-knowledge/ckgz.git?rev=184f6b6e9ca4d5288bf0b2169d71b0633614fa4b#184f6b6e9ca4d5288bf0b2169d71b0633614fa4b"
 
 [[package]]
 name = "clap"
@@ -319,7 +319,7 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 [[package]]
 name = "journal"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-telemetry/cotj.git?rev=c0134acbbbb06e1876d7e641db9b54f4c694dc4e#c0134acbbbb06e1876d7e641db9b54f4c694dc4e"
+source = "git+https://git.corbet.ch/corbet-telemetry/cotj.git?rev=5a951fbaf20960ceaa10ff954d7267d4cf634c30#5a951fbaf20960ceaa10ff954d7267d4cf634c30"
 dependencies = [
  "base64",
  "ed25519-dalek",
