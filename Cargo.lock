@@ -84,7 +84,6 @@ name = "caiz"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "ckgz",
  "clap",
  "journal",
  "serde",
@@ -98,11 +97,6 @@ name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
-
-[[package]]
-name = "ckgz"
-version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-knowledge/ckgz.git?rev=184f6b6e9ca4d5288bf0b2169d71b0633614fa4b#184f6b6e9ca4d5288bf0b2169d71b0633614fa4b"
 
 [[package]]
 name = "clap"

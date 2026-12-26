@@ -74,38 +74,20 @@ fn a_missing_or_unknown_word_is_refused() {
     }
 }
 
-/// Every zone of `ckgz`, with the words read as that zone and what each maps to. The match
-/// makes a new zone there fail this build once the pinned revision moves.
-fn ckg_rows(zone: ckgz::Zone) -> Vec<(&'static str, Result<Zone, ZoneRefusal>)> {
-    match zone {
-        ckgz::Zone::NeverIndex => vec![("never-index", never("never-index"))],
-        ckgz::Zone::PrivateOwner => vec![
-            ("private-owner", Ok(Zone::Confidential)),
-            ("restricted", Ok(Zone::Confidential)),
-        ],
-        ckgz::Zone::AgentsTrusted => vec![("agents-trusted", Ok(Zone::Private))],
-        // Zones `ckgz` does not name itself: a policy file defines them.
-        ckgz::Zone::Other => vec![
-            ("personal", never("personal")),
-            ("public", Ok(Zone::Public)),
-        ],
-    }
-}
-
+/// The words of `ckg`'s zones, held here by hand: `ckgz` is not public, and a test dependency on it
+/// would stop everybody without access from building this package. A word it adds later is refused
+/// as unknown until it is mapped here.
 #[test]
 fn every_word_of_ckg_is_mapped() {
-    for zone in [
-        ckgz::Zone::NeverIndex,
-        ckgz::Zone::PrivateOwner,
-        ckgz::Zone::AgentsTrusted,
-        ckgz::Zone::Other,
+    for (word, mapped) in [
+        ("never-index", never("never-index")),
+        ("private-owner", Ok(Zone::Confidential)),
+        ("restricted", Ok(Zone::Confidential)),
+        ("agents-trusted", Ok(Zone::Private)),
+        ("personal", never("personal")),
+        ("public", Ok(Zone::Public)),
     ] {
-        for (word, mapped) in ckg_rows(zone) {
-            // `ckgz` itself reads the word as this zone.
-            ckgz::install(&format!("header\nf\t-\t{word}\t0\tno\n"), &[]);
-            assert_eq!(ckgz::row("f").expect("row").zone, zone, "{word}");
-            assert_eq!(zone_of_ckg(word), mapped, "{word}");
-        }
+        assert_eq!(zone_of_ckg(word), mapped, "{word}");
     }
 }
 
