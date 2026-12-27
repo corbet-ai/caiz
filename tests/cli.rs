@@ -170,6 +170,17 @@ fn check_fails_when_written_id_disagrees_with_stem() {
     let err = stderr(&out);
     assert!(err.contains("other.toml"), "{err}");
     assert!(err.contains("public.toml"), "{err}");
+
+    // A lone file with no duplicate must still fail the stem-mismatch check.
+    let lone = tempfile::tempdir().unwrap();
+    write_fixture(
+        lone.path(),
+        &[("other", "id = \"public\"\nlabel = \"Other\"\nwhy = \"x\"\n")],
+    );
+    let out = run(lone.path(), &["check"]);
+    assert_eq!(out.status.code(), Some(1));
+    let err = stderr(&out);
+    assert!(err.contains("id must match the file stem"), "{err}");
 }
 
 #[test]

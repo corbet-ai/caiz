@@ -351,6 +351,12 @@ mod tests {
                 && (err.contains("duplicate zone public") || err.contains("declares id")),
             "{err}"
         );
+
+        // A lone file whose written id disagrees with its stem must also fail.
+        let mut lone_mismatch = BTreeMap::new();
+        lone_mismatch.insert("other".into(), decl("public", "Other", "x"));
+        let err = validate_zones(&lone_mismatch).unwrap_err().to_string();
+        assert!(err.contains("id must match the file stem"), "{err}");
     }
 
     #[test]
