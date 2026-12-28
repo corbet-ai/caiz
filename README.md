@@ -45,9 +45,9 @@ quotas, or writes state.
 
 | command | flags | output | exit |
 | --- | --- | --- | --- |
-| `caiz map <word>` | `--from ckg\|cot` | the zone on stdout, or the refusal on stderr | `0` with a zone, `1` where no job may start |
+| `caiz map --from ckg\|cot <word>` | `--from` (required) | the zone on stdout, or the refusal on stderr | `0` with a zone, `1` where no job may start |
 | `caiz check` | `--json` | one `zone <id>: ...` line per error on stderr; `--json` prints `{"zones": <count>, "errors": [...]}` on stdout | `0` when every declaration is valid, `1` otherwise |
-| `caiz list` | `--json` | `id  label  why` rows sorted by zone (`public`, `private`, `confidential`) after a header; `--json` prints an array of `{id, label, why}` | `0` |
+| `caiz list` | `--json` | `id label why` rows sorted by zone (`public`, `private`, `confidential`) after a header; `--json` prints an array of `{id, label, why}` | `0`, or `1` on error |
 
 Unknown flags are rejected by `clap` with exit `2`.
 
@@ -65,8 +65,8 @@ caiz list
 
 The `.ci/ccid.toml` `verify` job runs `fmt`, `clippy`, and `test`. Library
 releases declare `.ci/release.toml` and build
-`caiz-<version>.crate` with `cargo package`; the release worker cuts the tag after
-`main` is pushed.
+`caiz-<version>.crate` with `cargo package`; releases are cut by dispatching the
+`release` workflow on `main`.
 
 ## Licence
 

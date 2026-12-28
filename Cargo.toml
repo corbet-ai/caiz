@@ -7,20 +7,30 @@ repository = "https://git.corbet.ch/corbet-ai/caiz.git"
 description = "Zones: the data-confidentiality compartments of corbet-ai (public, private, confidential)"
 publish = true
 
+[features]
+default = ["cli"]
+cli = ["dep:clap", "dep:serde_json"]
+
 [dependencies]
 anyhow = "1.0.105"
-clap = { version = "4.6.10", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"], optional = true }
 serde = { version = "1.0.230", features = ["derive"] }
-serde_json = "1.0.157"
+serde_json = { version = "1.0.157", optional = true }
 toml = "1.2.3"
 
 [[bin]]
 name = "caiz"
 path = "src/main.rs"
+required-features = ["cli"]
+
+[[test]]
+name = "cli"
+required-features = ["cli"]
 
 [dev-dependencies]
 # Test-only and without `version`: it is not published, the tests hold its sensitivity words.
 journal = { git = "https://git.corbet.ch/corbet-telemetry/cotj.git", rev = "d49b588d491536d46df789fb0f90c05b5d7467b2" }
+serde_json = "1.0.157"
 tempfile = "3.27.0"
 
 [workspace]
