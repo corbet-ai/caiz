@@ -9,6 +9,4 @@ pub mod map;
 pub mod zone;
 
 pub use map::{ZoneRefusal, zone_of_ckg, zone_of_cot};
-pub use zone::{
-    ALL, Zone, ZoneDecl, ZoneParseError, allows, load_zones, parse_zones, validate_zones,
-};
+pub use zone::{ALL, Zone, ZoneDecl, ZoneParseError, load_zones, validate_zones};

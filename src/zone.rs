@@ -73,36 +73,6 @@ impl TryFrom<String> for Zone {
 /// All zones in ascending confidentiality order.
 pub const ALL: [Zone; 3] = [Zone::Public, Zone::Private, Zone::Confidential];
 
-/// Whether a requested zone is allowed by a declared set.
-///
-/// Fail-closed: an empty declared set allows nothing.
-pub fn allows(declared: &[Zone], requested: Zone) -> bool {
-    declared.contains(&requested)
-}
-
-/// Parse a comma-separated list of zones.
-///
-/// Each part is trimmed before parsing; the parsed token itself must be exactly
-/// one of the three zone names (no aliases, no case folding). Empty input is an
-/// error, and an empty or unknown part is an error naming the offending part.
-pub fn parse_zones(input: &str) -> Result<Vec<Zone>> {
-    if input.is_empty() {
-        bail!("empty zone list");
-    }
-    let mut out = Vec::new();
-    for raw in input.split(',') {
-        let part = raw.trim();
-        if part.is_empty() {
-            bail!("empty zone in list: {input:?}");
-        }
-        let zone: Zone = part
-            .parse()
-            .map_err(|e: ZoneParseError| anyhow::anyhow!("{e}"))?;
-        out.push(zone);
-    }
-    Ok(out)
-}
-
 /// One zone declaration (`zones/<zone>.toml`).
 ///
 /// The on-disk file carries `id`, `label`, and `why`; `load_zones` overwrites
@@ -262,45 +232,6 @@ mod tests {
             let err = bad.parse::<Zone>().unwrap_err();
             assert_eq!(err.to_string(), format!("unknown zone: {bad}"));
         }
-    }
-
-    #[test]
-    fn allows_is_fail_closed() {
-        assert!(allows(&[Zone::Public], Zone::Public));
-        assert!(!allows(&[Zone::Public], Zone::Private));
-        assert!(!allows(&[Zone::Public], Zone::Confidential));
-
-        let both = [Zone::Public, Zone::Private];
-        assert!(allows(&both, Zone::Public));
-        assert!(allows(&both, Zone::Private));
-        assert!(!allows(&both, Zone::Confidential));
-
-        let empty: [Zone; 0] = [];
-        assert!(!allows(&empty, Zone::Public));
-        assert!(!allows(&empty, Zone::Private));
-        assert!(!allows(&empty, Zone::Confidential));
-
-        assert!(allows(&ALL, Zone::Public));
-        assert!(allows(&ALL, Zone::Private));
-        assert!(allows(&ALL, Zone::Confidential));
-    }
-
-    #[test]
-    fn parse_zones_rules() {
-        assert_eq!(parse_zones("public").unwrap(), vec![Zone::Public]);
-        assert_eq!(
-            parse_zones("public, private").unwrap(),
-            vec![Zone::Public, Zone::Private]
-        );
-
-        let err = parse_zones("public,internal").unwrap_err().to_string();
-        assert!(
-            err.contains("unknown zone: internal"),
-            "error names offending part: {err}"
-        );
-
-        let err = parse_zones("").unwrap_err().to_string();
-        assert!(err.contains("empty zone list"), "empty input errors: {err}");
     }
 
     fn decl(id: &str, label: &str, why: &str) -> ZoneDecl {
