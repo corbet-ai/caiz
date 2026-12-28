@@ -29,7 +29,7 @@ required-features = ["cli"]
 
 [dev-dependencies]
 # Test-only and without `version`: it is not published, the tests hold its sensitivity words.
-journal = { git = "https://git.corbet.ch/corbet-telemetry/cotj.git", rev = "d49b588d491536d46df789fb0f90c05b5d7467b2" }
+journal = { git = "https://git.corbet.ch/corbet-telemetry/cotj.git", rev = "dc1d92885b21187910f0835bc46f58bfd954e3aa" }
 serde_json = "1.0.157"
 tempfile = "3.27.0"
 
