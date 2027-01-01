@@ -313,7 +313,7 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 [[package]]
 name = "journal"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-telemetry/cotj.git?rev=c06d1e5444ba60c0d1095db28e29f74cd8044203#c06d1e5444ba60c0d1095db28e29f74cd8044203"
+source = "git+https://git.corbet.ch/corbet-telemetry/cotj.git?rev=d744a2958922e99e78f2057204883d55d58c9f94#d744a2958922e99e78f2057204883d55d58c9f94"
 dependencies = [
  "base64",
  "ed25519-dalek",
